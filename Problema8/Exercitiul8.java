@@ -233,7 +233,7 @@ final class Student implements Comparable<Student> {
 /**
  * Clasa generica pentru gestionarea unui grup de elemente de tip T
  */
-class Grup<T> {
+class Grup<T extends Comparable<? super T>> {
     private final Object[] elemente; // Folosim Object[] pentru a stoca elementele
     private int numarElemente;
     private final int capacitateMaxima;
@@ -315,6 +315,21 @@ class Grup<T> {
     }
     
     /**
+     * Media doar pentru elementele de tip Student; 0 daca nu exista niciunul
+     */
+    private double calculeazaMediaGenerala() {
+        double sumaMedii = 0;
+        int numarStudenti = 0;
+        for (int i = 0; i < numarElemente; i++) {
+            if (elemente[i] instanceof Student) {
+                sumaMedii += ((Student) elemente[i]).getMedie();
+                numarStudenti++;
+            }
+        }
+        return numarStudenti == 0 ? 0 : sumaMedii / numarStudenti;
+    }
+    
+    /**
      * Metoda pentru generarea unui raport detaliat folosind StringBuilder
      * Eficient pentru concatenari intr-un singur fir de executie
      * 
@@ -338,13 +353,7 @@ class Grup<T> {
         }
         
         // Calculam media generala
-        double sumaMedii = 0;
-        for (int i = 0; i < numarElemente; i++) {
-            if (elemente[i] instanceof Student) {
-                sumaMedii += ((Student) elemente[i]).getMedie();
-            }
-        }
-        double mediaGenerala = sumaMedii / numarElemente;
+        double mediaGenerala = calculeazaMediaGenerala();
         
         sb.append("\nMedia generala a grupului: ").append(String.format("%.2f", mediaGenerala));
         
@@ -375,13 +384,7 @@ class Grup<T> {
         }
         
         // Calculam media generala
-        double sumaMedii = 0;
-        for (int i = 0; i < numarElemente; i++) {
-            if (elemente[i] instanceof Student) {
-                sumaMedii += ((Student) elemente[i]).getMedie();
-            }
-        }
-        double mediaGenerala = sumaMedii / numarElemente;
+        double mediaGenerala = calculeazaMediaGenerala();
         
         sb.append("\nMedia generala a grupului: ").append(String.format("%.2f", mediaGenerala));
         
