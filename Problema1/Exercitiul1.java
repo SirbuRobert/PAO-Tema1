@@ -37,28 +37,31 @@
                 default:
                     // Daca sunt mai multe argumente, calculam media pentru toate
                     double sumaCompleta = suma;
+                    int numarValide = 3;
                     for (int i = 3; i < args.length; i++) {
                         try {
                             sumaCompleta += Double.parseDouble(args[i]);
+                            numarValide++;
                         } catch (NumberFormatException e) {
                             System.out.println("Avertisment: Argumentul " + (i+1) + " nu este un numar valid si a fost ignorat.");
                         }
                     }
-                    media = sumaCompleta / args.length;
+                    media = sumaCompleta / numarValide;
             }
             
             // Calculam produsul
-            double produs = primNum1 * primNum2 * primNum3;
+            double produs = (double) primNum1 * primNum2 * primNum3;
             
             // Afisam rezultatele
             System.out.println("Suma: " + suma + ", Media: " + media + ", Produsul: " + produs);
             
             // Demonstram utilizarea if-else pentru tratarea diviziunii cu zero
-            if (primNum1 != 0 && primNum2 != 0 && primNum3 != 0) {
+            // Doar al doilea numar este impartitor
+            if (primNum2 != 0) {
                 double rezultatImpartire = primNum1 / (double)primNum2;
                 System.out.println("Rezultatul impartirii primului numar la al doilea: " + rezultatImpartire);
             } else {
-                System.out.println("Impartirea nu poate fi realizata deoarece unul dintre numere este 0.");
+                System.out.println("Impartirea nu poate fi realizata deoarece al doilea numar este 0.");
             }
             
         } catch (NumberFormatException e) {
